@@ -1,0 +1,1229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Angel Dev | Websites & Systems That Make You Money</title>
+    
+  <link rel="icon" type="image/png" href="images/favicon.png">
+
+
+    <meta name="description" content="Angel Dev designs fast, modern websites and custom business systems for startups and companies. Fully responsive and SEO optimized.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #0050ff;
+            --primary-dark: #0040cc;
+            --primary-light: #e8efff;
+            --accent: #ff6b2b;
+            --accent-light: #fff2ec;
+            --teal: #00c2a8;
+            --text: #0d0d1a;
+            --text-muted: #5a6278;
+            --bg: #ffffff;
+            --bg-soft: #f4f6ff;
+            --border: #e2e6f3;
+            --radius: 14px;
+            --shadow: 0 4px 20px rgba(0,80,255,0.07);
+            --shadow-lg: 0 12px 40px rgba(0,80,255,0.12);
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.65;
+            overflow-x: hidden;
+        }
+        h1, h2, h3, h4 {
+            font-family: 'Syne', sans-serif;
+            letter-spacing: -0.02em;
+        }
+        .container { width: 92%; max-width: 1180px; margin: 0 auto; }
+        a { text-decoration: none; }
+        img { display: block; }
+
+        /* ─── TOPBAR ─── */
+        .topbar {
+            background: var(--primary);
+            color: #fff;
+            font-size: 0.82rem;
+            padding: 8px 0;
+            text-align: center;
+            letter-spacing: 0.01em;
+        }
+        .topbar a { color: #bdd0ff; }
+        .topbar span { margin: 0 16px; }
+
+        /* ─── NAV ─── */
+        header.site-header {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: rgba(255,255,255,0.96);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border);
+            box-shadow: 0 2px 16px rgba(0,0,0,0.05);
+        }
+        nav {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 16px 0;
+        }
+        .logo {
+            font-family: 'Syne', sans-serif;
+            font-size: 1.55rem;
+            font-weight: 800;
+            color: var(--primary);
+            letter-spacing: -0.03em;
+        }
+        .logo span { color: var(--accent); }
+        .nav-links {
+            display: flex;
+            gap: 28px;
+            list-style: none;
+        }
+        .nav-links a {
+            color: var(--text-muted);
+            font-weight: 600;
+            font-size: 0.92rem;
+            transition: color 0.2s;
+            position: relative;
+        }
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -3px;
+            left: 0; right: 0;
+            height: 2px;
+            background: var(--primary);
+            transform: scaleX(0);
+            transition: transform 0.2s;
+        }
+        .nav-links a:hover { color: var(--primary); }
+        .nav-links a:hover::after { transform: scaleX(1); }
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 22px;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            cursor: pointer;
+            border: none;
+            transition: all 0.2s;
+            font-family: inherit;
+        }
+        .btn-primary { background: var(--primary); color: #fff; }
+        .btn-primary:hover { background: var(--primary-dark); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,80,255,0.25); }
+        .btn-outline { background: transparent; border: 2px solid var(--border); color: var(--text); }
+        .btn-outline:hover { border-color: var(--primary); color: var(--primary); }
+        .btn-accent { background: var(--accent); color: #fff; }
+        .btn-accent:hover { background: #e55a20; transform: translateY(-2px); }
+        .btn-white { background: #fff; color: var(--primary); font-weight: 800; }
+        .btn-white:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,0.12); }
+        .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; background: none; border: none; padding: 4px; }
+        .hamburger span { width: 24px; height: 2px; background: var(--text); border-radius: 2px; transition: 0.3s; }
+
+        /* ─── HERO CAROUSEL ─── */
+        .carousel-section { position: relative; overflow: hidden; }
+        .carousel-track { display: flex; height: 520px; transition: transform 0.7s cubic-bezier(0.4, 0, 0.2, 1); }
+        .carousel-slide {
+            min-width: 100%;
+            position: relative;
+            display: flex;
+            align-items: center;
+            overflow: hidden;
+        }
+        .carousel-slide .slide-bg {
+            position: absolute;
+            inset: 0;
+            background-size: cover;
+            background-position: center;
+            transition: transform 8s ease;
+            transform: scale(1.05);
+        }
+        .carousel-slide.active .slide-bg { transform: scale(1); }
+        .carousel-slide::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(100deg, rgba(0,20,80,0.75) 0%, rgba(0,20,80,0.3) 60%, transparent 100%);
+        }
+        .slide-content {
+            position: relative;
+            z-index: 2;
+            color: #fff;
+            padding: 0 8%;
+            max-width: 640px;
+        }
+        .slide-tag {
+            display: inline-block;
+            background: var(--accent);
+            color: #fff;
+            font-size: 0.75rem;
+            font-weight: 700;
+            padding: 4px 12px;
+            border-radius: 4px;
+            margin-bottom: 18px;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+        }
+        .slide-content h1 {
+            font-size: clamp(1.8rem, 4vw, 3rem);
+            line-height: 1.15;
+            margin-bottom: 16px;
+            color: #fff;
+        }
+        .slide-content p {
+            font-size: 1.05rem;
+            opacity: 0.9;
+            margin-bottom: 28px;
+            max-width: 460px;
+        }
+        .slide-btns { display: flex; gap: 12px; flex-wrap: wrap; }
+        /* Carousel Controls */
+        .carousel-controls {
+            position: absolute;
+            bottom: 28px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 10;
+            display: flex;
+            gap: 8px;
+        }
+        .carousel-dot {
+            width: 8px; height: 8px;
+            border-radius: 4px;
+            background: rgba(255,255,255,0.45);
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s;
+            padding: 0;
+        }
+        .carousel-dot.active { background: #fff; width: 24px; }
+        .carousel-arrows {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            padding: 0 20px;
+            z-index: 10;
+            pointer-events: none;
+        }
+        .carousel-arrow {
+            pointer-events: all;
+            width: 44px; height: 44px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.2);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255,255,255,0.3);
+            color: #fff;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+            transition: background 0.2s;
+        }
+        .carousel-arrow:hover { background: rgba(255,255,255,0.35); }
+
+        /* ─── STATS BAR ─── */
+        .stats-bar {
+            background: var(--primary);
+            padding: 28px 0;
+        }
+        .stats-inner {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 20px;
+            text-align: center;
+        }
+        .stat-item { color: #fff; }
+        .stat-item .stat-number {
+            font-family: 'Syne', sans-serif;
+            font-size: 2rem;
+            font-weight: 800;
+        }
+        .stat-item .stat-label { font-size: 0.85rem; opacity: 0.8; margin-top: 2px; }
+
+        /* ─── SECTIONS ─── */
+        section { padding: 80px 0; }
+        .section-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--primary-light);
+            color: var(--primary);
+            font-size: 0.78rem;
+            font-weight: 700;
+            padding: 6px 14px;
+            border-radius: 20px;
+            text-transform: uppercase;
+            letter-spacing: 0.07em;
+            margin-bottom: 16px;
+        }
+        .section-title { margin-bottom: 50px; }
+        .section-title h2 { font-size: clamp(1.8rem, 3.5vw, 2.6rem); margin-bottom: 12px; }
+        .section-title p { color: var(--text-muted); max-width: 540px; font-size: 1.05rem; }
+        .section-title.center { text-align: center; }
+        .section-title.center p { margin: 0 auto; }
+
+        /* ─── SERVICES ─── */
+        .services-bg { background: var(--bg-soft); }
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
+        }
+        .service-card {
+            background: #fff;
+            border-radius: 18px;
+            padding: 36px 30px;
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow);
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 4px;
+            background: var(--primary);
+            transform: scaleX(0);
+            transition: transform 0.3s;
+        }
+        .service-card:hover::before { transform: scaleX(1); }
+        .service-card:hover { transform: translateY(-8px); box-shadow: var(--shadow-lg); }
+        .service-icon {
+            width: 52px; height: 52px;
+            border-radius: 14px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.4rem;
+            margin-bottom: 22px;
+        }
+        .service-card h3 { font-size: 1.25rem; margin-bottom: 10px; }
+        .service-card p { color: var(--text-muted); font-size: 0.93rem; margin-bottom: 20px; }
+        .service-price {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+        .service-features { list-style: none; margin-bottom: 28px; }
+        .service-features li {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            padding: 6px 0;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .service-features li i { color: var(--teal); font-size: 0.8rem; }
+        .popular-badge {
+            position: absolute;
+            top: 20px; right: 20px;
+            background: var(--accent);
+            color: #fff;
+            font-size: 0.7rem;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 4px;
+            text-transform: uppercase;
+        }
+        .service-card.featured { border-color: var(--primary); }
+        .service-card.featured::before { transform: scaleX(1); }
+
+        /* ─── HOW IT WORKS ─── */
+        .steps-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            position: relative;
+        }
+        .step {
+            text-align: center;
+            padding: 30px 20px;
+        }
+        .step-num {
+            width: 60px; height: 60px;
+            border-radius: 50%;
+            background: var(--primary);
+            color: #fff;
+            font-family: 'Syne', sans-serif;
+            font-size: 1.4rem;
+            font-weight: 800;
+            display: flex; align-items: center; justify-content: center;
+            margin: 0 auto 20px;
+            box-shadow: 0 8px 20px rgba(0,80,255,0.3);
+        }
+        .step h4 { font-size: 1rem; margin-bottom: 8px; }
+        .step p { color: var(--text-muted); font-size: 0.88rem; }
+
+        /* ─── PROJECTS ─── */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+            gap: 24px;
+        }
+        .project-card {
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow);
+            background: #fff;
+            transition: all 0.3s;
+        }
+        .project-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-lg); }
+        .project-thumb {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+        .project-body { padding: 22px; }
+        .project-body h4 { font-size: 1.05rem; margin-bottom: 6px; }
+        .project-body p { color: var(--text-muted); font-size: 0.88rem; margin-bottom: 18px; }
+        .project-tag {
+            display: inline-block;
+            background: var(--primary-light);
+            color: var(--primary);
+            font-size: 0.75rem;
+            font-weight: 600;
+            padding: 3px 10px;
+            border-radius: 4px;
+            margin-bottom: 14px;
+        }
+
+        /* ─── WHY US ─── */
+        .why-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 24px;
+        }
+        .why-item {
+            background: #fff;
+            border-radius: 16px;
+            padding: 30px;
+            border: 1px solid var(--border);
+            display: flex;
+            gap: 16px;
+            align-items: flex-start;
+            transition: box-shadow 0.2s;
+        }
+        .why-item:hover { box-shadow: var(--shadow-lg); }
+        .why-icon {
+            width: 46px; height: 46px;
+            border-radius: 12px;
+            background: var(--primary-light);
+            color: var(--primary);
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.2rem;
+            flex-shrink: 0;
+        }
+        .why-item h4 { font-size: 0.98rem; margin-bottom: 6px; }
+        .why-item p { color: var(--text-muted); font-size: 0.87rem; }
+
+        /* ─── CTA BANNER ─── */
+        .cta-banner {
+            background: linear-gradient(135deg, var(--primary) 0%, #003acc 100%);
+            border-radius: 24px;
+            padding: 70px 60px;
+            text-align: center;
+            color: #fff;
+            position: relative;
+            overflow: hidden;
+            margin: 0 0 80px;
+        }
+        .cta-banner::before {
+            content: '';
+            position: absolute;
+            top: -40px; right: -40px;
+            width: 220px; height: 220px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.05);
+        }
+        .cta-banner::after {
+            content: '';
+            position: absolute;
+            bottom: -60px; left: -30px;
+            width: 280px; height: 280px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.04);
+        }
+        .cta-banner h2 { font-size: clamp(1.6rem, 3vw, 2.4rem); margin-bottom: 14px; color: #fff; }
+        .cta-banner p { opacity: 0.85; margin-bottom: 30px; font-size: 1.05rem; }
+        .cta-btns { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+
+        /* ─── CONTACT ─── */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.4fr;
+            gap: 50px;
+            align-items: start;
+        }
+        .contact-info h3 { font-size: 1.4rem; margin-bottom: 20px; }
+        .contact-info p { color: var(--text-muted); margin-bottom: 32px; }
+        .contact-channels { display: flex; flex-direction: column; gap: 16px; }
+        .contact-channel {
+            display: flex; align-items: center; gap: 14px;
+            padding: 16px;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            transition: border-color 0.2s;
+            color: var(--text);
+        }
+        .contact-channel:hover { border-color: var(--primary); }
+        .contact-channel .ch-icon {
+            width: 42px; height: 42px;
+            border-radius: 10px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.1rem;
+        }
+        .contact-channel .ch-label { font-size: 0.8rem; color: var(--text-muted); }
+        .contact-channel .ch-val { font-weight: 700; font-size: 0.93rem; }
+        .form-card {
+            background: #fff;
+            border-radius: 20px;
+            padding: 40px;
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow-lg);
+        }
+        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-bottom: 18px; }
+        .form-group { margin-bottom: 18px; }
+        .form-group label { display: block; font-weight: 600; font-size: 0.88rem; margin-bottom: 8px; color: var(--text); }
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px 14px;
+            border: 1.5px solid var(--border);
+            border-radius: 10px;
+            font-family: inherit;
+            font-size: 0.92rem;
+            color: var(--text);
+            transition: border-color 0.2s;
+            background: var(--bg-soft);
+        }
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            background: #fff;
+        }
+        .form-group textarea { resize: vertical; min-height: 90px; }
+
+        /* ─── FOOTER ─── */
+        footer.site-footer {
+            background: #07081a;
+            color: rgba(255,255,255,0.7);
+            padding: 60px 0 30px;
+        }
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1.8fr 1fr 1fr 1fr;
+            gap: 40px;
+            margin-bottom: 50px;
+        }
+        .footer-brand .logo { color: #fff; font-size: 1.5rem; }
+        .footer-brand p { margin: 14px 0 22px; font-size: 0.88rem; line-height: 1.7; color: rgba(255,255,255,0.55); }
+        .footer-socials { display: flex; gap: 10px; }
+        .f-social {
+            width: 36px; height: 36px;
+            border-radius: 8px;
+            background: rgba(255,255,255,0.08);
+            display: flex; align-items: center; justify-content: center;
+            color: rgba(255,255,255,0.7);
+            font-size: 0.9rem;
+            transition: background 0.2s;
+        }
+        .f-social:hover { background: var(--primary); color: #fff; }
+        .footer-col h5 { color: #fff; font-size: 0.9rem; font-weight: 700; margin-bottom: 18px; text-transform: uppercase; letter-spacing: 0.06em; }
+        .footer-col ul { list-style: none; }
+        .footer-col ul li { margin-bottom: 10px; }
+        .footer-col ul li a { color: rgba(255,255,255,0.55); font-size: 0.88rem; transition: color 0.2s; }
+        .footer-col ul li a:hover { color: #fff; }
+        .footer-bottom {
+            border-top: 1px solid rgba(255,255,255,0.08);
+            padding-top: 28px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            font-size: 0.82rem;
+        }
+        .footer-bottom a { color: rgba(255,255,255,0.55); }
+
+        /* ─── REVEAL ─── */
+        [data-reveal] {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: opacity 0.7s ease, transform 0.7s ease;
+        }
+        [data-reveal].visible { opacity: 1; transform: translateY(0); }
+
+        /* ─── MOBILE MENU ─── */
+        .mobile-nav {
+            display: none;
+            flex-direction: column;
+            gap: 4px;
+            background: #fff;
+            border-bottom: 1px solid var(--border);
+            padding: 12px 0;
+        }
+        .mobile-nav.open { display: flex; }
+        .mobile-nav a {
+            padding: 10px 5%;
+            color: var(--text);
+            font-weight: 600;
+            font-size: 0.95rem;
+            border-radius: 8px;
+            margin: 0 5%;
+        }
+        .mobile-nav a:hover { background: var(--bg-soft); color: var(--primary); }
+
+        /* ─── RESPONSIVE ─── */
+        @media (max-width: 900px) {
+            .footer-grid { grid-template-columns: 1fr 1fr; }
+            .contact-grid { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 700px) {
+            .nav-links, .nav-cta-btn { display: none; }
+            .hamburger { display: flex; }
+            .carousel-track { height: 420px; }
+            .slide-content { padding: 0 5%; }
+            .form-row { grid-template-columns: 1fr; }
+            .footer-grid { grid-template-columns: 1fr; }
+            .cta-banner { padding: 44px 24px; }
+            .topbar span { display: block; margin: 2px 0; }
+            .stats-inner { gap: 28px; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- TOPBAR -->
+<div class="topbar">
+    <div class="container">
+        <span><i class="fas fa-globe"></i> angeldevtech.online</span>
+        <span><i class="fas fa-phone"></i> <a href="tel:0793938493">0793938493</a></span>
+        <span><i class="fas fa-envelope"></i> <a href="mailto:angeladev25@gmail.com">angeladev25@gmail.com</a></span>
+    </div>
+</div>
+
+<!-- NAVIGATION -->
+<header class="site-header">
+    <div class="container">
+        <nav>
+            <a href="index.html" class="logo">Angel<span>Dev</span></a>
+            <ul class="nav-links">
+                <li><a href="#services">Services</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#pricing">Pricing</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <a href="#contact" class="btn btn-primary nav-cta-btn">Get Started <i class="fas fa-bolt"></i></a>
+            <button class="hamburger" id="hamburger" aria-label="Menu">
+                <span></span><span></span><span></span>
+            </button>
+        </nav>
+    </div>
+    <div class="mobile-nav container" id="mobile-nav">
+        <a href="#services">Services</a>
+        <a href="#projects">Projects</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+        <a href="#contact" style="background: var(--primary); color: #fff; border-radius: 8px; text-align: center;">Get Started</a>
+    </div>
+</header>
+
+<!-- HERO CAROUSEL -->
+<section class="carousel-section">
+    <div class="carousel-track" id="carouselTrack">
+        <!-- Slide 1 -->
+        <div class="carousel-slide active">
+            <div class="slide-bg" style="background-image: url('https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=1400&auto=format&fit=crop&q=80');"></div>
+            <div class="slide-content container">
+                <span class="slide-tag"><i class="fas fa-rocket"></i> &nbsp;Premium Web Engineering</span>
+                <h1>We Build Websites & Systems That Make You Money</h1>
+                <p>Fast, modern, SEO-optimized websites and custom business systems for startups, companies and individuals.</p>
+                <div class="slide-btns">
+                    <a href="#contact" class="btn btn-accent">Get Started Free <i class="fas fa-arrow-right"></i></a>
+                    <a href="#pricing" class="btn btn-white">View Pricing</a>
+                </div>
+            </div>
+        </div>
+        <!-- Slide 2 -->
+        <div class="carousel-slide">
+            <div class="slide-bg" style="background-image: url('https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=1400&auto=format&fit=crop&q=80');"></div>
+            <div class="slide-content container">
+                <span class="slide-tag"><i class="fas fa-chart-line"></i> &nbsp;Business Growth</span>
+                <h1>From Idea to a Live Website in Days, Not Months</h1>
+                <p>We handle design, development, SEO and launch so you can focus on running your business.</p>
+                <div class="slide-btns">
+                    <a href="#services" class="btn btn-accent">Explore Services</a>
+                    <a href="#projects" class="btn btn-white">See Our Work</a>
+                </div>
+            </div>
+        </div>
+        <!-- Slide 3 -->
+        <div class="carousel-slide">
+            <div class="slide-bg" style="background-image: url('https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=1400&auto=format&fit=crop&q=80');"></div>
+            <div class="slide-content container">
+                <span class="slide-tag"><i class="fas fa-code"></i> &nbsp;Full-Stack Development</span>
+                <h1>Custom Web Applications Built for Scale</h1>
+                <p>From booking systems to admin dashboards — we engineer complete business solutions with backend APIs.</p>
+                <div class="slide-btns">
+                    <a href="#contact" class="btn btn-accent">Request Proposal <i class="fas fa-file-alt"></i></a>
+                    <a href="#about" class="btn btn-white">About Us</a>
+                </div>
+            </div>
+        </div>
+        <!-- Slide 4 -->
+        <div class="carousel-slide">
+            <div class="slide-bg" style="background-image: url('https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=1400&auto=format&fit=crop&q=80');"></div>
+            <div class="slide-content container">
+                <span class="slide-tag"><i class="fas fa-shopping-cart"></i> &nbsp;E-Commerce Solutions</span>
+                <h1>Online Stores That Actually Sell Products</h1>
+                <p>Beautiful, conversion-optimized e-commerce stores with secure payment integrations and inventory management.</p>
+                <div class="slide-btns">
+                    <a href="#contact" class="btn btn-accent">Get Quote</a>
+                    <a href="#pricing" class="btn btn-white">See Pricing</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Arrows -->
+    <div class="carousel-arrows">
+        <button class="carousel-arrow" id="prevBtn"><i class="fas fa-chevron-left"></i></button>
+        <button class="carousel-arrow" id="nextBtn"><i class="fas fa-chevron-right"></i></button>
+    </div>
+    <!-- Dots -->
+    <div class="carousel-controls">
+        <button class="carousel-dot active" data-index="0"></button>
+        <button class="carousel-dot" data-index="1"></button>
+        <button class="carousel-dot" data-index="2"></button>
+        <button class="carousel-dot" data-index="3"></button>
+    </div>
+</section>
+
+<!-- STATS BAR -->
+<div class="stats-bar">
+    <div class="container">
+        <div class="stats-inner">
+            <div class="stat-item" data-reveal>
+                <div class="stat-number">50+</div>
+                <div class="stat-label">Projects Delivered</div>
+            </div>
+            <div class="stat-item" data-reveal>
+                <div class="stat-number">100%</div>
+                <div class="stat-label">Client Satisfaction</div>
+            </div>
+            <div class="stat-item" data-reveal>
+                <div class="stat-number">3×</div>
+                <div class="stat-label">Faster Delivery</div>
+            </div>
+            <div class="stat-item" data-reveal>
+                <div class="stat-number">24/7</div>
+                <div class="stat-label">After-Launch Support</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- SERVICES SECTION -->
+<section id="services" class="services-bg">
+    <div class="container">
+        <div class="section-title center" data-reveal>
+            <span class="section-label"><i class="fas fa-layer-group"></i> What We Offer</span>
+            <h2>Services Built for Your Business</h2>
+            <p>From a stunning landing page to a full-blown web app — we deliver technology that drives real results.</p>
+        </div>
+        <div class="services-grid">
+            <div class="service-card" data-reveal>
+                <div class="service-icon" style="background: #fff2ec; color: var(--accent);">
+                    <i class="fas fa-desktop"></i>
+                </div>
+                <h3>Landing Page</h3>
+                <p>A high-converting single page to capture leads and showcase your brand.</p>
+                <div class="service-price">$80</div>
+                <ul class="service-features">
+                    <li><i class="fas fa-check"></i> One-page site</li>
+                    <li><i class="fas fa-check"></i> SEO Ready</li>
+                    <li><i class="fas fa-check"></i> Contact Form</li>
+                    <li><i class="fas fa-check"></i> 1-Week Delivery</li>
+                    <li><i class="fas fa-check"></i> Mobile Responsive</li>
+                </ul>
+                <a href="#contact" class="btn btn-outline" style="width:100%; justify-content:center;">Get Started</a>
+            </div>
+            <div class="service-card featured" data-reveal>
+                <span class="popular-badge">Most Popular</span>
+                <div class="service-icon" style="background: var(--primary-light); color: var(--primary);">
+                    <i class="fas fa-layer-group"></i>
+                </div>
+                <h3>Multi-Page Website</h3>
+                <p>A complete online presence with multiple sections, blog, and portfolio.</p>
+                <div class="service-price">$200</div>
+                <ul class="service-features">
+                    <li><i class="fas fa-check"></i> Up to 8 Pages</li>
+                    <li><i class="fas fa-check"></i> Blog & Portfolio</li>
+                    <li><i class="fas fa-check"></i> Analytics & SEO</li>
+                    <li><i class="fas fa-check"></i> 2–3 Weeks Delivery</li>
+                    <li><i class="fas fa-check"></i> Admin Panel</li>
+                </ul>
+                <a href="#contact" class="btn btn-primary" style="width:100%; justify-content:center;">Get Started <i class="fas fa-arrow-right"></i></a>
+            </div>
+            <div class="service-card" data-reveal>
+                <div class="service-icon" style="background: #f0fdf4; color: #16a34a;">
+                    <i class="fas fa-cogs"></i>
+                </div>
+                <h3>Web Application</h3>
+                <p>A full custom system — dashboards, booking engines, e-commerce, and more.</p>
+                <div class="service-price">$1,000+</div>
+                <ul class="service-features">
+                    <li><i class="fas fa-check"></i> Full System Build</li>
+                    <li><i class="fas fa-check"></i> Backend & API</li>
+                    <li><i class="fas fa-check"></i> Admin Dashboard</li>
+                    <li><i class="fas fa-check"></i> 4–6 Weeks Delivery</li>
+                    <li><i class="fas fa-check"></i> Custom Integrations</li>
+                </ul>
+                <a href="#contact" class="btn btn-outline" style="width:100%; justify-content:center;">Get Quote</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section id="about">
+    <div class="container">
+        <div class="section-title center" data-reveal>
+            <span class="section-label"><i class="fas fa-route"></i> Our Process</span>
+            <h2>How We Work</h2>
+            <p>A clear, transparent process that turns your idea into a live, revenue-generating website.</p>
+        </div>
+        <div class="steps-grid">
+            <div class="step" data-reveal>
+                <div class="step-num">1</div>
+                <h4>Consultation</h4>
+                <p>We discuss your goals, audience, and vision in detail.</p>
+            </div>
+            <div class="step" data-reveal>
+                <div class="step-num">2</div>
+                <h4>Strategy & Design</h4>
+                <p>We craft wireframes and visual designs tailored to your brand.</p>
+            </div>
+            <div class="step" data-reveal>
+                <div class="step-num">3</div>
+                <h4>Development</h4>
+                <p>Clean, fast, and scalable code built from the ground up.</p>
+            </div>
+            <div class="step" data-reveal>
+                <div class="step-num">4</div>
+                <h4>Testing & Launch</h4>
+                <p>Rigorous QA before a smooth, confident launch.</p>
+            </div>
+            <div class="step" data-reveal>
+                <div class="step-num">5</div>
+                <h4>Support</h4>
+                <p>Dedicated post-launch support so you're never alone.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- WHY CHOOSE US -->
+<section style="background: var(--bg-soft); padding: 80px 0;">
+    <div class="container">
+        <div class="section-title" data-reveal>
+            <span class="section-label"><i class="fas fa-star"></i> Why Angel Dev</span>
+            <h2>Engineering Excellence You Can Trust</h2>
+            <p>At Angel Dev, we combine world-class design with robust engineering to deliver results that make sense for your bottom line.</p>
+        </div>
+        <div class="why-grid">
+            <div class="why-item" data-reveal>
+                <div class="why-icon"><i class="fas fa-mobile-alt"></i></div>
+                <div>
+                    <h4>Mobile-First Design</h4>
+                    <p>Every site is built to look perfect on phones, tablets and desktops.</p>
+                </div>
+            </div>
+            <div class="why-item" data-reveal>
+                <div class="why-icon"><i class="fas fa-tachometer-alt"></i></div>
+                <div>
+                    <h4>Speed Optimized</h4>
+                    <p>Fast load times that keep visitors engaged and improve SEO rankings.</p>
+                </div>
+            </div>
+            <div class="why-item" data-reveal>
+                <div class="why-icon"><i class="fas fa-search"></i></div>
+                <div>
+                    <h4>SEO Ready</h4>
+                    <p>Built-in on-page SEO so your site gets discovered on Google.</p>
+                </div>
+            </div>
+            <div class="why-item" data-reveal>
+                <div class="why-icon"><i class="fas fa-headset"></i></div>
+                <div>
+                    <h4>After-Launch Support</h4>
+                    <p>We don't disappear after delivery — dedicated support always available.</p>
+                </div>
+            </div>
+            <div class="why-item" data-reveal>
+                <div class="why-icon"><i class="fas fa-shield-alt"></i></div>
+                <div>
+                    <h4>Secure & Reliable</h4>
+                    <p>Security best practices and reliable hosting for peace of mind.</p>
+                </div>
+            </div>
+            <div class="why-item" data-reveal>
+                <div class="why-icon"><i class="fas fa-bolt"></i></div>
+                <div>
+                    <h4>Fast Turnaround</h4>
+                    <p>We deliver projects on time — landing pages in as little as 1 week.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+    <div class="container">
+        <div class="section-title" data-reveal>
+            <span class="section-label"><i class="fas fa-th"></i> Our Portfolio</span>
+            <h2>Projects We've Built</h2>
+            <p>Quality engineering for high-impact solutions across multiple industries.</p>
+        </div>
+        <div class="projects-grid">
+            <div class="project-card" data-reveal>
+                <img class="project-thumb" src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=600&auto=format&fit=crop&q=70" alt="Restaurant Website">
+                <div class="project-body">
+                    <span class="project-tag">Restaurant</span>
+                    <h4>Restaurant Website</h4>
+                    <p>Beautiful, delicious-looking sites for dining establishments with online menus & reservations.</p>
+                    <a href="#contact" class="btn btn-primary" style="font-size: 0.85rem; padding: 8px 18px;">Learn More</a>
+                </div>
+            </div>
+            <div class="project-card" data-reveal>
+                <img class="project-thumb" src="https://images.unsplash.com/photo-1472851294608-062f824d29cc?w=600&auto=format&fit=crop&q=70" alt="E-Commerce Store">
+                <div class="project-body">
+                    <span class="project-tag">E-Commerce</span>
+                    <h4>E-Commerce Store</h4>
+                    <p>Online shops with seamless checkout, inventory management and payment integrations.</p>
+                    <a href="#contact" class="btn btn-primary" style="font-size: 0.85rem; padding: 8px 18px;">Learn More</a>
+                </div>
+            </div>
+            <div class="project-card" data-reveal>
+                <img class="project-thumb" src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=600&auto=format&fit=crop&q=70" alt="Portfolio Site">
+                <div class="project-body">
+                    <span class="project-tag">Portfolio</span>
+                    <h4>Portfolio Site</h4>
+                    <p>Showcase your best work and attract dream clients with a stunning personal portfolio.</p>
+                    <a href="#contact" class="btn btn-primary" style="font-size: 0.85rem; padding: 8px 18px;">Learn More</a>
+                </div>
+            </div>
+            <div class="project-card" data-reveal>
+                <img class="project-thumb" src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=600&auto=format&fit=crop&q=70" alt="Booking System">
+                <div class="project-body">
+                    <span class="project-tag">Web App</span>
+                    <h4>Booking System</h4>
+                    <p>Streamline your appointments with automated booking, reminders and client management.</p>
+                    <a href="#contact" class="btn btn-primary" style="font-size: 0.85rem; padding: 8px 18px;">Learn More</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- PRICING -->
+<section id="pricing" style="background: var(--bg-soft);">
+    <div class="container">
+        <div class="section-title center" data-reveal>
+            <span class="section-label"><i class="fas fa-tag"></i> Transparent Pricing</span>
+            <h2>Plans That Scale With Your Business</h2>
+            <p>No hidden fees. No surprises. Just real value for your investment.</p>
+        </div>
+        <div class="services-grid" style="max-width: 900px; margin: 0 auto;">
+            <div class="service-card" data-reveal>
+                <h3>Landing Page</h3>
+                <div class="service-price">$80</div>
+                <ul class="service-features">
+                    <li><i class="fas fa-check"></i> One-page site</li>
+                    <li><i class="fas fa-check"></i> SEO Ready</li>
+                    <li><i class="fas fa-check"></i> Contact Form</li>
+                    <li><i class="fas fa-check"></i> 1-Week Delivery</li>
+                </ul>
+                <a href="#contact" class="btn btn-outline" style="width:100%; justify-content:center;">Get Started</a>
+            </div>
+            <div class="service-card featured" data-reveal>
+                <span class="popular-badge">Best Value</span>
+                <h3>Multi-Page Website</h3>
+                <div class="service-price">$200</div>
+                <ul class="service-features">
+                    <li><i class="fas fa-check"></i> Up to 8 Pages</li>
+                    <li><i class="fas fa-check"></i> Blog & Portfolio</li>
+                    <li><i class="fas fa-check"></i> Analytics & SEO</li>
+                    <li><i class="fas fa-check"></i> 2–3 Weeks</li>
+                </ul>
+                <a href="#contact" class="btn btn-primary" style="width:100%; justify-content:center;">Get Started <i class="fas fa-arrow-right"></i></a>
+            </div>
+            <div class="service-card" data-reveal>
+                <h3>Web Application</h3>
+                <div class="service-price">$1,000+</div>
+                <ul class="service-features">
+                    <li><i class="fas fa-check"></i> Full System</li>
+                    <li><i class="fas fa-check"></i> Backend & API</li>
+                    <li><i class="fas fa-check"></i> Admin Dashboard</li>
+                    <li><i class="fas fa-check"></i> 4–6 Weeks</li>
+                </ul>
+                <a href="#contact" class="btn btn-outline" style="width:100%; justify-content:center;">Get Quote</a>
+            </div>
+        </div>
+        <p style="text-align:center; margin-top: 30px; color: var(--text-muted);">Need something custom? <a href="#contact" style="color: var(--primary); font-weight: 700;">Contact us for a tailored quote →</a></p>
+    </div>
+</section>
+
+<!-- CTA BANNER -->
+<section style="padding: 60px 0;">
+    <div class="container">
+        <div class="cta-banner" data-reveal>
+            <h2>Ready to Build Your Website?</h2>
+            <p>Fill in the form and receive your Strategy Proposal PDF automatically within seconds.</p>
+            <div class="cta-btns">
+                <a href="#contact" class="btn btn-white">Get My Free Proposal <i class="fas fa-bolt" style="color: var(--accent);"></i></a>
+                <a href="https://wa.me/256799338493" class="btn btn-accent"><i class="fab fa-whatsapp"></i> Chat on WhatsApp</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+    <div class="container">
+        <div class="contact-grid">
+            <div data-reveal>
+                <span class="section-label"><i class="fas fa-paper-plane"></i> Get In Touch</span>
+                <h3 style="font-size: 2rem; margin-bottom: 14px;">Let's Start Your Project</h3>
+                <p>Fill the form to receive our <strong>Strategy Proposal PDF</strong> automatically within seconds. Or reach us directly through these channels.</p>
+                <div class="contact-channels">
+                    <a href="https://wa.me/256799338493" class="contact-channel">
+                        <div class="ch-icon" style="background: #dcfce7; color: #16a34a;"><i class="fab fa-whatsapp"></i></div>
+                        <div>
+                            <div class="ch-label">WhatsApp</div>
+                            <div class="ch-val">+256 799 338 493</div>
+                        </div>
+                    </a>
+                    <a href="tel:0793938493" class="contact-channel">
+                        <div class="ch-icon" style="background: var(--primary-light); color: var(--primary);"><i class="fas fa-phone"></i></div>
+                        <div>
+                            <div class="ch-label">Phone Call</div>
+                            <div class="ch-val">0799 338 493</div>
+                        </div>
+                    </a>
+                    <a href="mailto:angeladev25@gmail.com" class="contact-channel">
+                        <div class="ch-icon" style="background: #fff2ec; color: var(--accent);"><i class="fas fa-envelope"></i></div>
+                        <div>
+                            <div class="ch-label">Email</div>
+                            <div class="ch-val">angeladev25@gmail.com</div>
+                        </div>
+                    </a>
+                    <a href="https://angeldevtech.online" class="contact-channel">
+                        <div class="ch-icon" style="background: #f0fdf4; color: #16a34a;"><i class="fas fa-globe"></i></div>
+                        <div>
+                            <div class="ch-label">Website</div>
+                            <div class="ch-val">angeldevtech.online</div>
+                        </div>
+                    </a>
+                </div>
+            </div>
+            <div class="form-card" data-reveal>
+                <h3 style="margin-bottom: 6px; font-size: 1.3rem;">Get Your Free Proposal</h3>
+                <p style="color: var(--text-muted); font-size: 0.88rem; margin-bottom: 26px;">We'll prepare a custom strategy PDF just for you.</p>
+
+                <div id="form-success" style="display:none; padding:16px; background:#dcfce7; color:#166534; border-radius:10px; margin-bottom:20px; font-weight:600; text-align:center;">
+                    <i class="fas fa-check-circle"></i> Thank you! Check your email for your proposal shortly.
+                </div>
+                <div id="form-error" style="display:none; padding:16px; background:#fee2e2; color:#991b1b; border-radius:10px; margin-bottom:20px; font-weight:600; text-align:center;">
+                    <i class="fas fa-exclamation-circle"></i> Oops! Please try again.
+                </div>
+
+                <form id="lead-form">
+                    <div class="form-row">
+                        <div class="form-group" style="margin-bottom:0">
+                            <label>Full Name *</label>
+                            <input type="text" name="name" placeholder="John Doe" required>
+                        </div>
+                        <div class="form-group" style="margin-bottom:0">
+                            <label>Email Address *</label>
+                            <input type="email" name="email" placeholder="john@company.com" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Business Type</label>
+                        <input type="text" name="business_type" placeholder="e.g. Restaurant, Real Estate, Startup">
+                    </div>
+                    <div class="form-group">
+                        <label>What do you need? *</label>
+                        <select name="service" required>
+                            <option value="Landing Page">Landing Page ($80)</option>
+                            <option value="Multi-Page Website" selected>Multi-Page Website ($200)</option>
+                            <option value="Web Application">Web Application ($1,000+)</option>
+                            <option value="Custom Quote">Custom Quote</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Tell us about your project</label>
+                        <textarea name="message" placeholder="Briefly describe your project or goals..."></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width:100%; justify-content:center; padding:14px; font-size:1rem;">
+                        Send My Proposal <i class="fas fa-paper-plane"></i>
+                    </button>
+                    <p style="text-align:center; margin-top:12px; font-size:0.8rem; color:var(--text-muted);">
+                        <i class="fas fa-lock"></i> Your data is safe and secure.
+                    </p>
+                </form>
+                <script>
+                    window.formspree = window.formspree || function () { (formspree.q = formspree.q || []).push(arguments); };
+                    formspree('initForm', { formElement: '#lead-form', formId: 'xzdkgjqw' });
+                </script>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="site-footer">
+    <div class="container">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <a href="#" class="logo">Angel<span style="color:var(--accent);">Dev</span></a>
+                <p>We build fast, modern websites and custom business systems for startups, companies and individuals in Uganda and beyond.</p>
+                <div class="footer-socials">
+                    <a href="mailto:angeladev25@gmail.com" class="f-social"><i class="fas fa-envelope"></i></a>
+                    <a href="https://wa.me/256799338493" class="f-social"><i class="fab fa-whatsapp"></i></a>
+                    <a href="tel:0793938493" class="f-social"><i class="fas fa-phone"></i></a>
+                    <a href="https://angeldevtech.online" class="f-social"><i class="fas fa-globe"></i></a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h5>Services</h5>
+                <ul>
+                    <li><a href="#services">Landing Pages</a></li>
+                    <li><a href="#services">Multi-Page Websites</a></li>
+                    <li><a href="#services">Web Applications</a></li>
+                    <li><a href="#contact">Custom Solutions</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h5>Company</h5>
+                <ul>
+                    <li><a href="#about">About Us</a></li>
+                    <li><a href="#projects">Projects</a></li>
+                    <li><a href="#pricing">Pricing</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h5>Contact</h5>
+                <ul>
+                    <li><a href="tel:0793938493">0799 338 493</a></li>
+                    <li><a href="mailto:angeladev25@gmail.com">angeladev25@gmail.com</a></li>
+                    <li><a href="https://angeldevtech.online">angeldevtech.online</a></li>
+                    <li><a href="https://wa.me/256799338493">WhatsApp Us</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <span>&copy; 2025 Angel Dev. All rights reserved.</span>
+            <span>Built with <i class="fas fa-heart" style="color: var(--accent);"></i> in Uganda</span>
+        </div>
+    </div>
+</footer>
+
+<script src="https://unpkg.com/@formspree/ajax@1" defer></script>
+<script>
+// ─── HAMBURGER MENU ───
+const hamburger = document.getElementById('hamburger');
+const mobileNav = document.getElementById('mobile-nav');
+hamburger.addEventListener('click', () => mobileNav.classList.toggle('open'));
+mobileNav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => mobileNav.classList.remove('open')));
+
+// ─── CAROUSEL ───
+const track = document.getElementById('carouselTrack');
+const slides = track.querySelectorAll('.carousel-slide');
+const dots = document.querySelectorAll('.carousel-dot');
+let current = 0;
+let autoTimer;
+
+function goTo(index) {
+    slides[current].classList.remove('active');
+    dots[current].classList.remove('active');
+    current = (index + slides.length) % slides.length;
+    slides[current].classList.add('active');
+    dots[current].classList.add('active');
+    track.style.transform = `translateX(-${current * 100}%)`;
+}
+
+function nextSlide() { goTo(current + 1); }
+function prevSlide() { goTo(current - 1); }
+
+function startAuto() {
+    clearInterval(autoTimer);
+    autoTimer = setInterval(nextSlide, 5000);
+}
+
+document.getElementById('nextBtn').addEventListener('click', () => { nextSlide(); startAuto(); });
+document.getElementById('prevBtn').addEventListener('click', () => { prevSlide(); startAuto(); });
+dots.forEach(dot => {
+    dot.addEventListener('click', () => { goTo(+dot.dataset.index); startAuto(); });
+});
+
+// Touch swipe support
+let touchStartX = 0;
+track.addEventListener('touchstart', e => { touchStartX = e.touches[0].clientX; }, {passive: true});
+track.addEventListener('touchend', e => {
+    const diff = touchStartX - e.changedTouches[0].clientX;
+    if (Math.abs(diff) > 50) { diff > 0 ? nextSlide() : prevSlide(); startAuto(); }
+}, {passive: true});
+
+startAuto();
+
+// ─── SCROLL REVEAL ───
+const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+        if (entry.isIntersecting) {
+            setTimeout(() => entry.target.classList.add('visible'), i * 80);
+            revealObserver.unobserve(entry.target);
+        }
+    });
+}, { threshold: 0.1 });
+document.querySelectorAll('[data-reveal]').forEach(el => revealObserver.observe(el));
+
+// ─── SMOOTH NAV SCROLL ───
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+        const target = document.querySelector(a.getAttribute('href'));
+        if (target) {
+            e.preventDefault();
+            target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+    });
+});
+</script>
+</body>
+</html>
